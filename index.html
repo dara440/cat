@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио ученика</title>
+  <style>
+    :root {
+      --primary-brown: #8B5E3C;
+      --light-brown: #D2B48C;
+      --dark-brown: #5C4033;
+      --cream: #F5F5DC;
+      --cat-accent: #A67C52;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--dark-brown);
+      line-height: 1.6;
+    }
+
+    /* Шапка */
+    header {
+      background: linear-gradient(to right, var(--primary-brown), var(--light-brown));
+      color: white;
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-text h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .header-text p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--cream);
+    }
+
+    /* Основное содержимое */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 80px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--dark-brown);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--cat-accent);
+      margin-top: 0.5rem;
+    }
+
+    p.subtitle {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--primary-brown);
+    }
+
+    /* Обо мне */
+    .about-content {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--light-brown);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      max-width: 700px;
+    }
+
+    /* Карусели */
+    .carousel-container {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      display: flex;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      scrollbar-width: thin;
+      -ms-overflow-style: none;
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-item {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+      width: 250px;
+      height: 180px;
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+    .carousel-item img, .carousel-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Модальные окна */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      overflow: hidden;
+      transform: scale(0.9);
+      animation: zoomIn 0.3s forwards;
+    }
+
+    @keyframes zoomIn {
+      to { transform: scale(1); }
+    }
+
+    .modal-content img, .modal-content video {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Презентация */
+    .presentation-viewer {
+      width: 100%;
+      height: 600px;
+      border: 2px solid var(--light-brown);
+      border-radius: 8px;
+    }
+
+    /* Подвал */
+    footer {
+      background: var(--dark-brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Декоративные коты из Minecraft */
+    body::before,
+    body::after {
+      content: "😺";
+      position: fixed;
+      font-size: 3rem;
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    body::before {
+      top: 10%;
+      left: 5%;
+    }
+
+    body::after {
+      bottom: 10%;
+      right: 8%;
+      transform: scaleX(-1);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      nav {
+        display: flex;
+        gap: 1rem;
+      }
+
+      nav a {
+        margin-left: 0;
+      }
+
+      .about-content {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+      }
+
+      .carousel-item {
+        width: 200px;
+        height: 150px;
+      }
+
+      h2 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .carousel-item {
+        width: 180px;
+        height: 130px;
+      }
+
+      .presentation-viewer {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Даша Старцева</h1>
+        <p>Юный создатель цифрового контента</p>
+      </div>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#images">Картинки</a>
+        <a href="#videos">Видео</a>
+        <a href="#presentation">Презентации</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Обо мне -->
+    <section id="about">
+      <h2>Обо мне</h2>
+      <div class="about-content">
+        <!-- AVATAR_PLACEHOLDER: вставьте путь к локальному файлу аватара, например: images/avatar.jpg -->
+        <img src="images/avatar.jpg" alt="Аватар ученика" class="avatar">
+        <!-- ABOUT_TEXT_PLACEHOLDER: вставьте текст об ученике -->
+        <p class="about-text">Привет^^ Меня зовут Даша и я занимаюсь на курсах по ИИ. Я люблю котиков, да и у самой меня 2 кота. В этой визитке показаны картинки, видео и презентация которые я сгенерировала через ИИ. Я не знаю что ещё писать по этому посмотри что я создала^^</p>
+      </div>
+    </section>
+
+    <!-- Картинки -->
+    <section id="images">
+      <h2>Мои картинки</h2>
+      <p class="subtitle">Я создаю картинки в ИИ и эти получились лучше всего!</p>
+      <div class="carousel-container" id="imageCarousel">
+        <!-- IMAGES_CAROUSEL_ITEMS: все картинки лежат в папке images/works/ -->
+        <div class="carousel-item" data-src="images/works/work1.png">
+          <img src="images/works/work1.png" alt="Работа ученика 1">
+        </div>
+        <div class="carousel-item" data-src="images/works/work2.png">
+          <img src="images/works/work2.png" alt="Работа ученика 2">
+        </div>
+		<div class="carousel-item" data-src="images/works/work3.png">
+          <img src="images/works/work3.png" alt="Работа ученика 3">
+		     </div>
+        <!-- Добавьте больше элементов по аналогии -->
+      </div>
+    </section>
+
+    <!-- Видео -->
+    <section id="videos">
+      <h2>Мои видео</h2>
+      <p class="subtitle">Это видео которое я создала:</p>
+      <div class="carousel-container" id="videoCarousel">
+        <!-- VIDEO_CAROUSEL_ITEMS: все видео лежат в папке videos/ -->
+        <div class="carousel-item" data-video="videos/video1.mp4">
+          <img src="videos/preview1.jpg" alt="Превью видео 1">
+        </div>
+        <!-- Добавьте больше элементов по аналогии -->
+      </div>
+    </section>
+
+    <!-- Презентация -->
+    <section id="presentation">
+      <h2>Моя презентация</h2>
+      <p class="subtitle">Эта презентация — мой проект. Можешь научиться по ней как рисовать котиков.</p>
+      <!-- PRESENTATION_EMBED_PLACEHOLDER: локальный файл презентации, например: presentations/project.pdf -->
+      <embed src="presentations/project.pdf" type="application/pdf" class="presentation-viewer">
+    </section>
+  </main>
+
+  <!-- Модальные окна -->
+  <div class="modal" id="imageModal">
+    <span class="close-btn" id="closeImageModal">&times;</span>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="Увеличенное изображение">
+    </div>
+  </div>
+
+  <div class="modal" id="videoModal">
+    <span class="close-btn" id="closeVideoModal">&times;</span>
+    <div class="modal-content">
+      <!-- VIDEO_MODAL_SRC: сюда JS подставляет путь к локальному mp4 -->
+      <video id="videoPlayer" controls></video>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer>
+    © 2025 Имя ученика.<br>
+    Этот сайт-портфолио создан мной для демонстрации работ.
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Модалка для изображений
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeImageBtn = document.getElementById('closeImageModal');
+
+    document.querySelectorAll('#imageCarousel .carousel-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        modalImage.src = src;
+        imageModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeImageBtn.addEventListener('click', () => {
+      imageModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Модалка для видео
+    const videoModal = document.getElementById('videoModal');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const closeVideoBtn = document.getElementById('closeVideoModal');
+
+    document.querySelectorAll('#videoCarousel .carousel-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-video');
+        videoPlayer.src = src;
+        videoPlayer.play();
+        videoModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeVideoBtn.addEventListener('click', () => {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+      videoModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Закрытие модалок по клику на фон
+    window.addEventListener('click', (e) => {
+      if (e.target === imageModal) {
+        imageModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+      if (e.target === videoModal) {
+        videoPlayer.pause();
+        videoPlayer.currentTime = 0;
+        videoModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  </script>
+</body>
+</html>
